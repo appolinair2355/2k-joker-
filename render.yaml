@@ -1,0 +1,10 @@
+services:
+  - type: web
+    name: telegram-bot-3d
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: python render_main.py
+    envVars:
+      - key: PORT
+        value: 10000
+    autoDeploy: false
