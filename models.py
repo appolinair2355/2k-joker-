@@ -268,8 +268,13 @@ def init_database():
     """Initialise la base de données"""
     global db
     try:
+        # Vérifier si DATABASE_URL est disponible
+        if not os.environ.get('DATABASE_URL'):
+            print("⚠️ DATABASE_URL non configuré - Mode sans base de données")
+            return None
         db = DatabaseManager()
         return db
     except Exception as e:
         print(f"❌ Erreur initialisation base de données: {e}")
+        print("🔄 Fonctionnement en mode fichier JSON")
         return None
